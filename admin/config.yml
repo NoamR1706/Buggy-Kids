@@ -28,3 +28,70 @@ collections:
               - { label: "גילאים", name: "age", widget: "string", required: false, hint: "למשל 3–6" }
               - { label: "מחיר (מספר בלבד)", name: "price", widget: "string", required: false }
               - { label: "הערה למחיר", name: "price_note", widget: "string", required: false, hint: "למשל: לחצי שעה" }
+
+  - name: "birthday"
+    label: "ימי הולדת"
+    files:
+      - name: "list"
+        label: "חבילות יום ההולדת"
+        file: "content/birthday.json"
+        fields:
+          - label: "חבילות"
+            name: "items"
+            widget: "list"
+            label_singular: "חבילה"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "שם החבילה", name: "title", widget: "string", hint: "למשל: עד 12 ילדים" }
+              - { label: "תמונה", name: "image", widget: "image", required: false }
+              - { label: "תיאור התמונה (לנגישות)", name: "alt", widget: "string", required: false }
+              - { label: "מחיר (מספר בלבד)", name: "price", widget: "string", required: false, hint: "למשל 2,500" }
+              - { label: "תיאור", name: "text", widget: "text", hint: "שורה ריקה מפרידה בין פסקאות" }
+              - label: "תוספות"
+                name: "extras"
+                widget: "list"
+                label_singular: "תוספת"
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "שם התוספת", name: "name", widget: "string" }
+                  - { label: "מחיר (מספר בלבד)", name: "price", widget: "string", required: false }
+              - { label: "טקסט הכפתור", name: "button", widget: "string", required: false, hint: "למשל: שאלו על חבילת 12" }
+              - { label: "מיקוד התמונה", name: "focus", widget: "string", required: false, hint: "לא חובה. למשל 50% 40%" }
+
+  - name: "gallery"
+    label: "גלריה: איך זה נראה אצלנו"
+    files:
+      - name: "list"
+        label: "תמונות הגלריה"
+        file: "content/gallery.json"
+        fields:
+          - label: "תמונות"
+            name: "items"
+            widget: "list"
+            label_singular: "תמונה"
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: "תמונה", name: "image", widget: "image" }
+              - { label: "כיתוב מתחת לתמונה", name: "caption", widget: "string", required: false }
+              - { label: "תיאור התמונה (לנגישות)", name: "alt", widget: "string", required: false }
+              - { label: "תמונה רחבה (תופסת שורה שלמה)", name: "wide", widget: "boolean", default: false, required: false }
+              - { label: "מיקוד התמונה", name: "focus", widget: "string", required: false, hint: "לא חובה. למשל 50% 40%" }
+
+  - name: "reviews"
+    label: "ביקורות: מה הורים מספרים"
+    files:
+      - name: "list"
+        label: "המלצות הורים"
+        file: "content/reviews.json"
+        fields:
+          - label: "המלצות"
+            name: "items"
+            widget: "list"
+            label_singular: "המלצה"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "שם הכותב", name: "name", widget: "string" }
+              - { label: "טקסט ההמלצה", name: "text", widget: "text" }
+              - { label: "כוכבים (1 עד 5)", name: "stars", widget: "number", default: 5, min: 1, max: 5, value_type: "int", required: false }
+              - { label: "תמונה מההמלצה", name: "image", widget: "image", required: false, hint: "לא חובה" }
